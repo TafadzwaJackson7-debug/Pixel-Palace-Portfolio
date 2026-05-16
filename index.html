@@ -1,0 +1,1054 @@
+My bad — hit the limit mid-code. Here’s the full finished file. Just replace yours with this:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Palace | Premium Digital Craft by Jackson</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #d946ef;
+            --accent: #0ea5e9;
+            --dark-text: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #fef2f2, #f5f3ff, #d0f0ff, #d0f0ff, #fff1f2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* CUSTOM CURSOR */
+       .cursor {
+            width: 20px; height: 20px; border: 2px solid var(--primary);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9999; transition: transform 0.2s;
+            mix-blend-mode: difference;
+        }
+       .cursor-follower {
+            width: 40px; height: 40px; background: rgba(139, 92, 246, 0.2);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9998; transition: transform 0.4s ease-out;
+        }
+       .cursor.hover { transform: scale(1.5); background: var(--primary); }
+       .cursor-follower.hover { transform: scale(1.5); }
+
+       .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; width: 100%; }
+
+        /* NAV */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 2000;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1.2rem 0;
+            transform: translateY(-100%);
+            animation: slideDown 1s 0.5s forwards;
+        }
+        @keyframes slideDown { to { transform: translateY(0); } }
+       .nav-content { display: flex; justify-content: space-between; align-items: center; }
+       .logo { font-weight: 800; font-size: 1.6rem; color: var(--dark-text); text-decoration: none; }
+       .logo span { color: var(--primary); }
+       .nav-links { list-style: none; display: flex; gap: 40px; }
+       .nav-links a { text-decoration: none; color: var(--dark-text); font-weight: 600; font-size: 0.95rem; position: relative; }
+       .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: var(--primary);
+            transition: width 0.3s;
+        }
+       .nav-links a:hover::after { width: 100%; }
+
+        /* FULL SCREEN SECTIONS */
+        section, header {
+            min-height: 100vh;
+            padding: 120px 0;
+            display: flex;
+            align-items: center;
+            scroll-snap-align: start;
+        }
+
+        header { padding-top: 0; padding-bottom: 0; justify-content: center; text-align: center; position: relative; }
+
+        /* HERO */
+       .hero-box { opacity: 0; transform: translateY(50px); animation: fadeUp 1s 0.8s forwards; }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+       .hero-box h1 { font-size: clamp(2.5rem, 10vw, 5rem); line-height: 1; font-weight: 800; margin-bottom: 25px; }
+       .magic-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-size: 200% auto; animation: textShine 4s linear infinite;
+        }
+        @keyframes textShine { to { background-position: 200% center; } }
+       .hero-desc { font-size: 1.3rem; color: #475569; max-width: 700px; margin: 0 auto 40px; font-weight: 300; }
+
+        /* STATS */
+       .stats {
+            display: flex; justify-content: center; gap: 60px; margin-top: 60px;
+            flex-wrap: wrap;
+        }
+       .stat-item { text-align: center; }
+       .stat-number {
+            font-size: 3rem; font-weight: 800; color: var(--primary);
+            display: block;
+        }
+       .stat-label { color: #64748b; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* BUTTONS */
+       .btn {
+            background: var(--dark-text); color: #fff; padding: 18px 45px;
+            border-radius: 100px; text-decoration: none; font-weight: 700;
+            transition: all 0.4s; display: inline-block; border: none; cursor: pointer;
+            position: relative; overflow: hidden;
+        }
+       .btn::before {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 0; height: 0; border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+       .btn:hover::before { width: 300px; height: 300px; }
+       .btn:hover { transform: translateY(-5px); background: var(--primary); box-shadow: 0 15px 30px rgba(139, 92, 246, 0.3); }
+
+        /* SECTIONS */
+       .label { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 15px; display: block; }
+        h2 { font-size: 3rem; margin-bottom: 50px; font-weight: 800; letter-spacing: -1px; }
+
+        /* REVEAL ANIMATION */
+       .reveal {
+            opacity: 0; transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+       .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ABOUT */
+       .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            width: 100%;
+        }
+       .story-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+       .story-timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+       .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideInLeft 0.6s forwards;
+        }
+       .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+       .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+       .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+       .timeline-item:nth-child(4) { animation-delay: 0.8s; }
+        @keyframes slideInLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+       .timeline-dot {
+            position: absolute;
+            left: -40px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.2);
+        }
+       .timeline-year {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+       .timeline-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+       .timeline-content p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+       .skills-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 50px;
+        }
+       .skill-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+       .skill-header p {
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+       .skill {
+            margin-bottom: 30px;
+        }
+       .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+       .skill-bar {
+            height: 8px;
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+       .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0;
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+       .founder-note {
+            margin-top: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            position: relative;
+        }
+       .quote-mark {
+            font-size: 4rem;
+            color: var(--primary);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            opacity: 0.3;
+        }
+       .founder-note p {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            position: relative;
+        }
+
+        /* PROJECTS */
+       .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; width: 100%; }
+       .project-card {
+            background: var(--glass-bg); padding: 40px; border-radius: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: 0.3s; position: relative; overflow: hidden; cursor: pointer;
+            transform-style: preserve-3d;
+        }
+       .project-card:hover { background: #fff; border-color: var(--secondary); box-shadow: var(--card-shadow); }
+       .project-card h3 { font-size: 1.8rem; margin-bottom: 15px; }
+       .project-card p { color: #64748b; margin-bottom: 25px; }
+
+        /* TESTIMONIALS */
+       .testimonials {
+            background: var(--glass-bg); padding: 80px 40px; border-radius: 40px;
+            overflow: hidden; position: relative;
+            width: 100%;
+        }
+       .testimonial-track {
+            display: flex; gap: 40px;
+            animation: scroll 20s linear infinite;
+        }
+       .testimonial-track:hover { animation-play-state: paused; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+       .testimonial {
+            min-width: 400px; background: white; padding: 40px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+       .testimonial p { font-style: italic; color: #475569; margin-bottom: 20px; }
+       .testimonial-author { font-weight: 700; color: var(--primary); }
+
+        /* CONTACT */
+       .contact-box { background: var(--dark-text); color: white; padding: 80px; border-radius: 50px; text-align: center; width: 100%; }
+       .contact-box h2 { color: white; margin-bottom: 20px; }
+       .contact-box p { color: #94a3b8; margin-bottom: 40px; font-size: 1.2rem; }
+       .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 0 auto; }
+       .form-grid input,.form-grid textarea {
+            grid-column: span 2; padding: 20px; border-radius: 15px; border: none; font-size: 1rem; font-family: inherit;
+            background: rgba(255,255,255,0.1); color: white;
+        }
+       .form-grid input::placeholder,.form-grid textarea::placeholder { color: rgba(255,255,255,0.5); }
+       .form-grid input { grid-column: span 1; }
+
+        footer { padding: 60px 0; text-align: center; color: #64748b; font-weight: 600; min-height: auto; scroll-snap-align: start; }
+
+        /* MODAL */
+       .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px);
+            display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px;
+        }
+       .modal.active { display: flex; }
+       .modal-content {
+            background: #fff; max-width: 800px; width: 100%; border-radius: 40px;
+            padding: 50px; position: relative; animation: modalPop 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        @keyframes modalPop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+       .close-btn { position: absolute; top: 25px; right: 25px; cursor: pointer; font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+
+        @media (max-width: 968px) {
+           .about-wrapper {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+           .skills-panel {
+                padding: 35px 25px;
+            }
+        }
+        @media (max-width: 768px) {
+           .form-grid input { grid-column: span 2; }
+           .nav-links { display: none; }
+           .cursor,.cursor-follower { display: none; }
+            * { cursor: auto; }
+           .testimonial { min-width: 300px; }
+           .stats { gap: 30px; }
+           section, header { min-height: auto; padding: 100px 0; }
+           html { scroll-snap-type: none; }
+        }
+
+        /* FAQ SECTION */
+        #faq {
+            background: rgba(240, 249, 255, 0.5);
+        }
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .faq-item {
+            background: rgba(240, 249, 255, 0.7);
+            border: 1px solid rgba(224, 242, 254, 0.8);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .faq-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.15);
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            text-align: left;
+        }
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+        .faq-answer p {
+            padding: 0 30px 25px 30px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* MAIN SERVICES */
+        #main-services {
+            background: var(--white);
+        }
+        .main-services-wrapper {
+            max-width: 900px;
+            margin: 60px auto 0;
+            width: 100%;
+        }
+        .main-service-item {
+            border-bottom: 1px solid rgba(224, 242, 254, 0.8);
+            transition: all 0.3s;
+        }
+        .main-service-item:first-child {
+            border-top: 1px solid rgba(224, 242, 254, 0.8);
+        }
+        .main-service-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+            transition: all 0.3s;
+        }
+        .main-service-question:hover {
+            background: rgba(240, 249, 255, 0.5);
+        }
+        .main-service-question div {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .service-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .main-service-question span:last-child {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+        .main-service-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .main-service-item.active .main-service-icon {
+            transform: rotate(45deg);
+        }
+        .main-service-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .main-service-item.active .main-service-answer {
+            max-height: 200px;
+        }
+        .main-service-answer p {
+            padding: 0 20px 30px 80px;
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* OTHER SERVICES */
+        #other-services {
+            background: rgba(240, 249, 255, 0.5);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            width: 100%;
+        }
+        .service-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(224, 242, 254, 0.8);
+            border-radius: 25px;
+            padding: 40px 30px;
+            transition: all 0.4s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(14, 165, 233, 0.2);
+            border-color: var(--accent);
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+        .service-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">Pixel<span>Palace</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#main-services">Services</a></li>
+                <li><a href="#projects">Portfolio</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="container hero-box">
+            <span class="label">Creative Engineering</span>
+            <h1>The <span class="magic-text">Digital Throne</span> for Your Brand.</h1>
+            <p class="hero-desc">I craft high-end websites and mobile applications that turn visitors into loyal customers through stunning design and performance.</p>
+            <a href="#projects" class="btn">View My Creations</a>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="50">0</span>
+                    <span class="stat-label">Projects Delivered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="98">0</span>
+                    <span class="stat-label">Client Satisfaction %</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="24">0</span>
+                    <span class="stat-label">Hour Response</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section id="about">
+        <div class="container">
+            <span class="label reveal">About Me</span>
+            <h2 class="reveal">From Code to Conversion</h2>
+
+            <div class="about-wrapper reveal">
+                <div class="story-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2022</span>
+                            <h4>Started Coding</h4>
+                            <p>Fell in love with building things that live on the internet. First line of HTML changed everything.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2023</span>
+                            <h4>First Client Project</h4>
+                            <p>Built an e-commerce site for a local business. They saw 3x sales in 2 months.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2025</span>
+                            <h4>Pixel Palace Born</h4>
+                            <p>Turned freelance work into a brand. Focus: high-end, fast, conversion-focused sites.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2026</span>
+                            <h4>Now</h4>
+                            <p>20+ projects delivered. Helping founders turn ideas into products that make money.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-panel">
+                    <div class="skill-header">
+                        <h3>What we Actually Do</h3>
+                        <p>No fluff. Just results-driven development.</p>
+                    </div>
+
+                    <div class="skill-bars">
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>Frontend / React</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>Backend / Node.js</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>UI/UX Design</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-info">
+                                <span>Performance & SEO</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="92"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="founder-note">
+                        <div class="quote-mark">“</div>
+                        <p>I don’t build websites to look pretty. I build them to load in under 2s, rank on Google, and make you money. Everything else is secondary.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="main-services">
+        <div class="container">
+            <span class="label reveal">Core Services</span>
+            <h2 class="reveal">What We Do Best</h2>
+            
+            <div class="main-services-wrapper reveal">
+                <div class="main-service-item">
+                    <button class="main-service-question">
+                        <div>
+                            <span class="service-number">01</span>
+                            <span>Website Development</span>
+                        </div>
+                        <span class="main-service-icon">+</span>
+                    </button>
+                    <div class="main-service-answer">
+                        <p>Custom websites built to your exact spec. Business sites, portfolios, landing pages, e-commerce. Fast, mobile-friendly, SEO-ready with contact forms and booking systems included.</p>
+                    </div>
+                </div>
+
+                <div class="main-service-item">
+                    <button class="main-service-question">
+                        <div>
+                            <span class="service-number">02</span>
+                            <span>School & Company Portals</span>
+                        </div>
+                        <span class="main-service-icon">+</span>
+                    </button>
+                    <div class="main-service-answer">
+                        <p>Student management systems, e-learning platforms, staff dashboards, and company intranets. Secure login, role-based access, database management, and reporting features.</p>
+                    </div>
+                </div>
+
+                <div class="main-service-item">
+                    <button class="main-service-question">
+                        <div>
+                            <span class="service-number">03</span>
+                            <span>Graphics Design</span>
+                        </div>
+                        <span class="main-service-icon">+</span>
+                    </button>
+                    <div class="main-service-answer">
+                        <p>Logos, business cards, flyers, posters, social media content, banners. Complete brand identity design. Print-ready and digital files delivered.</p>
+                    </div>
+                </div>
+
+                <div class="main-service-item">
+                    <button class="main-service-question">
+                        <div>
+                            <span class="service-number">04</span>
+                            <span>Software Installation & Activation</span>
+                        </div>
+                        <span class="main-service-icon">+</span>
+                    </button>
+                    <div class="main-service-answer">
+                        <p>Windows OS installation and activation, Microsoft Office setup, Adobe suite, antivirus, and any other software you need. Clean install, no bloatware, fully optimized.</p>
+                    </div>
+                </div>
+
+                <div class="main-service-item">
+                    <button class="main-service-question">
+                        <div>
+                            <span class="service-number">05</span>
+                            <span>PC Maintenance & Troubleshooting</span>
+                        </div>
+                        <span class="main-service-icon">+</span>
+                    </button>
+                    <div class="main-service-answer">
+                        <p>PC unlocking, password reset, OS changes/upgrades, virus removal, malware cleanup, system optimization, and threat protection setup. Get your computer running fast and safe again.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="other-services">
+        <div class="container">
+            <span class="label reveal">Support Services</span>
+            <h2 class="reveal">IT & PC Services</h2>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">💻</div>
+                    <h3>OS Installation & Activation</h3>
+                    <p>Clean install of Windows 10/11 with drivers and full activation. No bloatware, optimized for speed.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">📊</div>
+                    <h3>Microsoft Office Setup</h3>
+                    <p>Install and activate Office 2019/2021/365. Word, Excel, PowerPoint configured and ready.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">🔑</div>
+                    <h3>PC Unlocking</h3>
+                    <p>Unlock Windows login and BIOS passwords. Recover access without losing your files.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">🔄</div>
+                    <h3>OS Change & Upgrade</h3>
+                    <p>Upgrade to Windows 11, switch OS, or downgrade safely. Data backup and migration included.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Virus & Malware Removal</h3>
+                    <p>Deep scan, malware removal, and system cleanup. Get your PC running fast again.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">🔒</div>
+                    <h3>Threat Protection</h3>
+                    <p>Antivirus setup, firewall config, and real-time protection. Keep your system safe long-term.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <span class="label reveal">Work Showcase</span>
+            <h2 class="reveal">Our Masterpieces</h2>
+            <div class="project-grid">
+                <div class="project-card reveal" data-tilt onclick="openModal('The Student Connector', 'This platform bridges the gap between students and the professional world. Built with high-security data management, it allows hiring companies to find top talent for attachments seamlessly.')">
+                    <span class="label">Web Platform</span>
+                    <h3>The Connector</h3>
+                    <p>A smart marketplace for student opportunities with real-time matching and secure payments.</p>
+                    <span style="color: var(--primary); font-weight: 700;">Click to view details →</span>
+                </div>
+                <div class="project-card reveal" data-tilt onclick="openModal('Insight Sensor Log', 'A custom-built Android solution that monitors device movement. It uses advanced mathematical algorithms to provide real-time data insights in a beautiful, easy-to-read interface.')">
+                    <span class="label">Mobile App</span>
+                    <h3>Insight Log</h3>
+                    <p>Real-time analytics for mobile sensors with 60fps visualizations.</p>
+                    <span style="color: var(--primary); font-weight: 700;">Click to view details →</span>
+                </div>
+                <div class="project-card reveal" data-tilt onclick="openModal('Pathfinder Network', 'An optimization tool that solves complex routing problems. It ensures that digital traffic moves as fast as possible, reducing wait times for users globally.')">
+                    <span class="label">Optimization</span>
+                    <h3>Pathfinder</h3>
+                    <p>Making the web faster, one route at a time using advanced algorithms.</p>
+                    <span style="color: var(--primary); font-weight: 700;">Click to view details →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <span class="label reveal">What Clients Say</span>
+            <h2 class="reveal">Trusted by Founders</h2>
+            <div class="testimonials reveal">
+                <div class="testimonial-track">
+                    <div class="testimonial">
+                        <p>"Jackson delivered our app 2 weeks early. The attention to detail and performance is insane. Revenue up 40% since launch."</p>
+                        <div class="testimonial-author">— Shalom M., Tech Startup CEO</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Best developer I've worked with. Communication is flawless and the code is clean. Will hire again."</p>
+                        <div class="testimonial-author">— William K., E-commerce Founder</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Pixel Palace transformed our outdated site into a conversion machine. Highly recommend."</p>
+                        <div class="testimonial-author">— Charles J., Marketing Director</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <span class="label reveal">FAQ</span
+
+That was only up to the start of the FAQ section. Here’s the rest to finish it off. Paste this at the bottom of the file I gave you, right after `><h2 class="reveal">Frequently Asked Questions</h2>`:
+
+            
+            <div class="faq-wrapper reveal">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How long does a website take to build?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most projects take 2-4 weeks depending on complexity. A simple landing page is 1 week, full e-commerce sites are 4-6 weeks. I’ll give you an exact timeline after we discuss your project.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you build mobile apps too?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. I build both Android and iOS apps using React Native and Flutter. Performance and mobile-first design are built in from day one.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What’s your pricing like?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Pricing depends on scope. Landing pages start at a very cheap price to a very negoti9able size, tailored to your needs. You get a fixed quote before we start.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you provide support after launch?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Every project includes 30 days free support. After that I offer monthly maintenance plans for updates, backups, and security.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-box reveal">
+                <span class="label" style="color: var(--secondary)">Get in Touch</span>
+                <h2>Start Your Project</h2>
+                <p>Ready to give your brand the royal treatment? Let's talk.</p>
+                <form class="form-grid" id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="4" placeholder="Tell me about your project..." required></textarea>
+                    <button type="submit" class="btn" style="grid-column: span 2; width: 100%;">Send Your Vision</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>PIXEL PALACE: MAGIC BEGINS HERE...</p>
+            <P> © 2026</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;">Crafted for Excellence in Zimbabwe.</p>
+        </div>
+    </footer>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">✕</span>
+            <span class="label" id="modalLabel">Project Detail</span>
+            <h2 id="modalTitle">Project Name</h2>
+            <p id="modalDesc" style="font-size: 1.2rem; color: #475569; margin-bottom: 30px;">Project Description goes here.</p>
+            <button class="btn" onclick="closeModal()">Return to Palace</button>
+        </div>
+    </div>
+
+    <script>
+        // CUSTOM CURSOR
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                follower.style.left = e.clientX - 10 + 'px';
+                follower.style.top = e.clientY - 10 + 'px';
+            }, 100);
+        });
+        document.querySelectorAll('a, button,.project-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover');
+                follower.classList.add('hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover');
+                follower.classList.remove('hover');
+            });
+        });
+
+        // SCROLL REVEAL
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // COUNTER ANIMATION
+        const counters = document.querySelectorAll('.stat-number');
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / 100;
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+        const statsSection = document.querySelector('.stats');
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateCounters();
+                statsObserver.disconnect();
+            }
+        });
+        statsObserver.observe(statsSection);
+
+        // SKILL BAR ANIMATION
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.getAttribute('data-width');
+                    entry.target.style.width = width + '%';
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        skillBars.forEach(bar => skillObserver.observe(bar));
+
+        // 3D TILT EFFECT
+        document.querySelectorAll('[data-tilt]').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+            });
+        });
+
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // MODAL
+        const modal = document.getElementById('projectModal');
+        function openModal(title, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        modal.addEventListener('click', (e) => { if (e.target == modal) closeModal(); });
+
+        // FORM SUBMIT
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.textContent = 'Sending...';
+            setTimeout(() => {
+                alert('Your vision has been received! Jackson will contact you within 24 hours.');
+                e.target.reset();
+                btn.textContent = 'Send Your Vision';
+            }, 1500);
+        });
+
+        // FAQ ACCORDION
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                item.classList.toggle('active');
+            });
+        });
+
+        // MAIN SERVICES ACCORDION
+        const mainServiceItems = document.querySelectorAll('.main-service-item');
+        mainServiceItems.forEach(item => {
+            const question = item.querySelector('.main-service-question');
+            question.addEventListener('click', () => {
+                mainServiceItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
